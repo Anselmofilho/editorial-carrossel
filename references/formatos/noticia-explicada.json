@@ -1,0 +1,124 @@
+{
+  "precedencia": "The limits in dom-digital.json (words per slide type, slide range per format, QA thresholds) win over any number in this file. This file defines the format's structure, slide roles and design rules.",
+  "meta": {
+    "name": "Explained news",
+    "description": "A news story or company case told in 8 to 10 slides: a cover with the protagonist in a photo and an uppercase question; in the middle, each slide is one concrete fact (date, place, number, name) with a large visual proof; the second-to-last slide translates what it means for the reader.",
+    "version": "carousel-format/2",
+    "base_canvas": "1080x1350 px (4:5)"
+  },
+  "formato_roteiro": "noticia",
+  "estrutura": {
+    "quando_usar": "A launch, news story or case with 4 or more verifiable facts and images that prove each one. Examples: a model or tool launch, a platform rule change, a company using a new technology, a policy or market change in any topic.",
+    "slides": { "min": 8, "max": 10, "tipico": 9 },
+    "sequencia": [
+      { "pos": 1, "arquetipo": "capa_foto", "tipo_roteiro": "capa", "fundo": "photo with ink gradient", "papel": "A 'Why…?' or 'How…?' question about the fact, with the face or the object of the story; or an anchor figure with a number or a date." },
+      { "pos": 2, "arquetipo": "fato_prova", "tipo_roteiro": "fato", "fundo": "papel", "papel": "The fact with date, who and where. It is the second cover: it works on its own and carries the strongest proof." },
+      { "pos": 3, "arquetipo": "fato_prova", "tipo_roteiro": "fato", "fundo": "tinta", "papel": "How it works / the detail the headline does not tell." },
+      { "pos": 4, "arquetipo": "fato_prova", "tipo_roteiro": "fato", "fundo": "papel", "papel": "Where it is already being used, with a number." },
+      { "pos": 5, "arquetipo": "fato_prova", "tipo_roteiro": "fato", "fundo": "tinta", "papel": "The caveat: what the story does not say or what is not confirmed yet." },
+      { "pos": 6, "arquetipo": "fato_prova", "tipo_roteiro": "fato", "fundo": "respiro", "papel": "Historical context or the open question (the one breathing slide)." },
+      { "pos": 7, "arquetipo": "fato_prova", "tipo_roteiro": "fato", "fundo": "papel", "papel": "Practical consequence." },
+      { "pos": 8, "arquetipo": "fato_prova", "tipo_roteiro": "fato", "fundo": "tinta", "papel": "What changes / the new rule. Optional: drop it when the carousel would pass 10 slides." },
+      { "pos": 9, "arquetipo": "aplicacao", "tipo_roteiro": "aplicacao", "fundo": "tinta", "papel": "Required, right before the CTA: translates the fact into an action for the reader ('If you [audience], it is worth…')." },
+      { "pos": 10, "arquetipo": "cta", "tipo_roteiro": "cta", "fundo": "papel", "papel": "Share CTA for news, or 'Comment WORD' for a tool. Never a product offer." }
+    ],
+    "arquetipos": {
+      "capa_foto": {
+        "zonas_px": {
+          "foto": "bleeds on all 4 sides (1080x1350)",
+          "degrade": "ink gradient from the middle of the slide down to the bottom, behind the title",
+          "titulo": "Anton uppercase, left-aligned, in the lower part of the slide, over the gradient",
+          "pe": "@handle at the foot of the cover, next to the brand symbol"
+        },
+        "texto": "A question or an anchor figure, within the cover word limit of dom-digital.json; 1 to 3 key words in the highlight color (lime text, no band).",
+        "foto": "A person looking at the camera or holding the object of the story; crop that keeps the face in the top third."
+      },
+      "fato_prova": {
+        "zonas_px": {
+          "abertura": "top of the slide, 2 to 4 lines",
+          "imagem": "below the opening, 55 to 62% of the slide height, full width of the content area, 6 px corners",
+          "corpo": "below the image, 2 to 3 lines",
+          "pe": "credit and source in the footer, 22 px, above the progress bar"
+        },
+        "texto": "An opening with one highlighted passage (8 to 15 words, the central claim of the slide) + a body that explains or qualifies. Word limits per type are in dom-digital.json.",
+        "imagem": "Proof of the fact: product screen in use, photo of the place or person, a chart, a screenshot of the cited post or of the article with its headline, or two photos side by side."
+      },
+      "aplicacao": {
+        "zonas_px": { "abertura": "top of the slide, with the action inside the highlight", "corpo": "right below", "imagem": "the lower half of the slide" },
+        "texto": "Starts with the audience ('For brands that…', 'If you run a business and create content…') and ends with an action ('it is worth deciding…', 'go back to the recording…')."
+      }
+    },
+    "densidade": {
+      "palavras_capa": [9, 12],
+      "palavras_miolo_por_slide": [50, 70],
+      "nota": "Guidance ranges. The word limits per slide type in dom-digital.json win."
+    },
+    "ritmo": {
+      "regra": "Paper and ink alternate from slide 2 on, with one breathing slide (sage, ink text) around the middle; lime only if the script asks for it.",
+      "fundos_slide_2_em_diante": ["papel", "tinta", "papel", "tinta", "respiro", "papel", "tinta", "tinta", "papel"]
+    },
+    "hierarquia": {
+      "niveis": [
+        "1. Opening (42 px): the claim, with the key passage highlighted",
+        "2. Image (55 to 62% of the height): the proof",
+        "3. Body (32 px): explains, qualifies, gives the number",
+        "4. Credit and source (22 px, the minimum size): where it came from"
+      ]
+    },
+    "elementos_fixos": [
+      "Progress bar n/N on every slide",
+      "@handle only on the cover, at its foot, next to the brand symbol",
+      "Credit on every third-party image and 'Source:' on every figure, in the slide footer at 22 px",
+      "No header from slide 2 on: no avatar, name, @ or series label"
+    ]
+  },
+  "regras": {
+    "voz": "One voice rule, the same as the Voice section of copy.md: neutral and clear, someone who explains; no opinion sentences, and judgment comes from the facts or from who said it, named. First person only on the slide with the user's own proof (propria: true), which the skill never asks for.",
+    "provas": "Order and limits from SKILL.md step 5: product screen in use (app capture, frame of the official video) or photo of the protagonist, then a chart, then a screenshot of the post, and last a capture of a paragraph; at most 2 text proofs, never on consecutive slides; never the same proof on two slides.",
+    "principios": [
+      "One concrete fact per slide (date, place, number or name) and one large proof",
+      "Opening + body, with one highlighted passage per slide: the central claim",
+      "Backgrounds alternate paper and ink, with one breathing slide",
+      "The 'what this means for you' slide (aplicacao) right before the CTA",
+      "Credit on every third-party image and 'Source:' on every figure",
+      "Cover with the protagonist in a photo and a 'Why…?' or 'How…?' question, or an anchor figure with a number or a date; a claim with neither number nor date does not work"
+    ],
+    "moldes_a_variar": "The lede 'On [date], [company]…' on slide 2 and 'If you [audience], it is worth…' on the aplicacao slide are molds: use them as one option among 2 or 3, not as a formula. Example of aplicacao: 'Connecting an agent to your email? Decide first what it does without asking you.' On the aplicacao slide, the action goes in the opening, inside the highlight.",
+    "limites": [
+      "Density: the per-type word ranges in dom-digital.json apply",
+      "Text size: body 32 px and opening 42 px, nothing below 22 px",
+      "Margins: 52 px on the sides, 64 at the top and 72 at the bottom, which is the progress bar zone",
+      "Backgrounds: paper and ink alternate with one breathing slide, not a single background",
+      "Press photos: allowed with mandatory credit, with the risk noted in direitos.md; never from an agency or paid stock bank, never from Unsplash or Pexels"
+    ]
+  },
+  "marca": {
+    "fundo_escuro": "tinta #30332c",
+    "fundo_claro": "papel #f8f9f0",
+    "fundo_de_respiro": "sage #b0cc87 with ink text, one per carousel; lime #b4ff42 only if the script asks for it",
+    "destaque": "lime highlighter with ink text on paper and ink; ink band with paper text on the breathing slide and on lime; lime text, no band, on the cover",
+    "titulo_capa": "Anton, uppercase, left-aligned, over the photo with an ink gradient",
+    "selo_handle": "@handle only on the cover, at its foot, next to the brand symbol",
+    "cabecalho": "none: no avatar, name, @ or series from slide 2 on; the n/N progress bar stays on every slide",
+    "fontes": "Anton uppercase for titles, Archivo for text (500 opening, 400 body)",
+    "tamanhos_e_margens": "the skill's system: references/design.md and assets/slide.css"
+  },
+  "nao_usar": [
+    "Serif openings",
+    "A header on the inside slides (tool name, @handle, year)",
+    "An @handle pill right above the cover title",
+    "A product CTA with an offer",
+    "Small credits (13 to 14 px) under each photo: credit and source go in the slide footer at 22 px"
+  ],
+  "verificacao": {
+    "nota": "Guidance targets for reviewing this format; the QA script checks dom-digital.json, not these.",
+    "palavras_capa_max": 12,
+    "palavras_miolo_min": 40,
+    "palavras_miolo_max": 75,
+    "cobertura_maxima_do_fundo_liso": 0.65,
+    "slides_com_imagem_min": 0.7,
+    "niveis_de_texto_por_slide_min": 2,
+    "trechos_em_destaque_por_slide": [1, 1],
+    "fundos_distintos_por_carrossel_min": 2
+  }
+}

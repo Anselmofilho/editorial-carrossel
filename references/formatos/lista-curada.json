@@ -1,0 +1,109 @@
+{
+  "precedencia": "Limits in dom-digital.json (words per slide type, slide range, QA thresholds) win over any number here. This file defines the format's structure, slide roles and design rules.",
+  "meta": {
+    "name": "Curated list",
+    "description": "Gallery: a cover with the list's title; one item per slide on the same dark background, with the name, the item's image large in the center and the lesson below; a summary slide with what each item teaches; then the application slide and the CTA.",
+    "version": "carousel-format/2",
+    "base_canvas": "1080x1350 px (4:5)"
+  },
+  "formato_roteiro": "lista",
+  "estrutura": {
+    "quando_usar": "A selection of tools, prompts, skills, repositories or examples (e.g. '5 open repositories for…', '4 tools that…'). Every item needs an image of its own (a screenshot of the tool, credited 'Print: <site>' / 'Screenshot: <site>').",
+    "slides": { "min": 6, "max": 9, "tipico": 8 },
+    "sequencia": [
+      { "pos": 1, "arquetipo": "capa_lista", "tipo_roteiro": "capa", "fundo": "foto", "papel": "'N things every X should Y': the list's promise, over a photo." },
+      { "pos": "2..N+1", "arquetipo": "item_galeria", "tipo_roteiro": "item", "fundo": "tinta", "papel": "One item per slide, in order of relevance (the strongest proof in slide 2): 'name · author', the item's image, the lesson." },
+      { "pos": "N+2", "arquetipo": "resumo", "tipo_roteiro": "resumo", "fundo": "respiro", "papel": "'What each one teaches': item → lesson in 3 to 4 words." },
+      { "pos": "N+3", "arquetipo": "aplicacao", "tipo_roteiro": "aplicacao", "fundo": "papel", "papel": "What this means for the reader: the action, in the opening, inside the highlight. Required, right before the CTA." },
+      { "pos": "N+4", "arquetipo": "cta", "tipo_roteiro": "cta", "fundo": "tinta", "papel": "Tool post closes with 'Comment WORD'; an open question ('Which one is missing from this list?') can go in the support line." }
+    ],
+    "arquetipos": {
+      "capa_lista": {
+        "zonas": {
+          "foto": "bleeds on all four sides, with an ink gradient behind the title",
+          "titulo": "title font in uppercase over the photo; @handle and brand symbol at the foot"
+        },
+        "texto": "8 to 10 words"
+      },
+      "item_galeria": {
+        "zonas": {
+          "titulo": "top: 'name · author' (no dash)",
+          "imagem": "center, large: the item itself (screenshot of the tool, repository or result)",
+          "licao": "below the image, at body size"
+        },
+        "texto": "what the item does + the lesson in one sentence"
+      },
+      "resumo": {
+        "zonas": {
+          "titulo": "top",
+          "lista": "one line per item: 'Item → lesson'",
+          "prova": "optional (the generator already draws it); use only when it adds something"
+        }
+      },
+      "aplicacao": {
+        "texto": "starts from the reader and ends in an action"
+      }
+    },
+    "densidade": {
+      "palavras_capa": [8, 10],
+      "palavras_miolo_por_slide": [35, 55],
+      "nota": "Word limits per slide type are in dom-digital.json; the item's own lesson usually lands at 35–45 words."
+    },
+    "ritmo": {
+      "fundos": ["foto", "tinta", "tinta", "tinta", "tinta", "tinta", "respiro", "papel", "tinta"],
+      "regra": "Fixed dark background on every item: what varies is the item's image. Summary on the breathing background, application on paper, CTA on ink."
+    },
+    "hierarquia": {
+      "niveis": [
+        "1. The item's image (center, about half the height)",
+        "2. 'name · author'",
+        "3. Lesson (body size, 32 px)"
+      ],
+      "tamanhos": "Opening 42 px, body 32 px, nothing below 22 px."
+    },
+    "elementos_fixos": [
+      "Same framing on every item: title on top, the image large in the middle, the lesson below",
+      "Progress bar n/N on every slide",
+      "@handle only at the foot of the cover, next to the brand symbol",
+      "Credit and source in the slide footer, at 22 px"
+    ]
+  },
+  "regras": {
+    "voz": "One voice rule, the same as the 'Voice' section of copy.md: neutral and clear, someone explaining; no opinion sentences, judgment comes from the facts or from who said it, by name. First person only on a slide whose proof is the author's own (propria: true), which the skill never asks for.",
+    "ordem_dos_itens": "By relevance to the reader, not by date: the item with the strongest proof goes in slide 2, and it does not repeat the product on the cover. The date goes in the item's text.",
+    "destaque": "item: one ==highlight== of 8 to 15 words on the differentiator, what only that item has; resumo: no highlight.",
+    "resumo_prova": "The summary accepts an optional proof (the generator already draws it), for when it adds something: e.g. the screen of what the product won't do even with your consent. Without a proof it is a text slide by design.",
+    "principios": [
+      "The same framing on every item: title on top, the image large in the middle, the lesson below",
+      "A summary slide 'what each one teaches' (tipo resumo: titulo + itens with nome and licao)",
+      "Fixed dark background on the items: what varies is the image",
+      "Every item has an image of its own (screenshot of the tool, repository or result), credited 'Print: <site>' (or 'Screenshot: <site>' in English) even when you captured it yourself; propria: true only when the item is the author's own work"
+    ],
+    "limites": [
+      "The lesson is set at body size; the floor is 22 px",
+      "Closing: 'Comment WORD' for a tool post still applies; the open question goes in the CTA's support line"
+    ]
+  },
+  "marca": {
+    "fundo": "tinta #30332c on every item; resumo on the breathing background (sage); aplicacao on papel; cta on tinta",
+    "titulo_do_item": "'name · author', no dash (e.g. 'motion-prompt · Shohei Ohtaki')",
+    "titulo_da_capa": "Anton in uppercase over the photo",
+    "licao": "Archivo 400 at body size",
+    "pergunta_final": "becomes the cta: a tool post closes with 'Comment WORD'; the question ('Which one is missing from this list?') can go in the support line",
+    "cabecalho": "none: no avatar, name, @ or series label from slide 2 on; the n/N progress bar stays on every slide",
+    "fontes": "Anton in uppercase for the title, Archivo for text (500 in the opening, 400 in the body)",
+    "tamanhos_e_margens": "those of the brand system (references/design.md and assets/slide.css)"
+  },
+  "nao_usar": [
+    "A photo as background of the summary or the closing slide: they follow the brand backgrounds (breathing background and ink)",
+    "A dash in the item title: use 'name · author'",
+    "A regular-weight cover title: the cover title is Anton in uppercase",
+    "Text below 22 px (no small caption under the item: the lesson uses body size)"
+  ],
+  "verificacao": {
+    "nota": "Guidance targets for reviewing this format; the QA script checks dom-digital.json, not these.",
+    "itens_com_imagem_propria": "all",
+    "palavras_legenda_por_item": [25, 50],
+    "enquadramento_igual_entre_itens": true
+  }
+}

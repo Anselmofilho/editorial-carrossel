@@ -1,0 +1,9 @@
+Origem: https://github.com/zanwei/design-dna, commit 593e39b, licença MIT (LICENSE ao lado).
+Vendorado em 2026-10-23 a partir de ~/.claude/skills/design-dna (scripts/measure-colors.mjs,
+scripts/color-math.mjs e LICENSE). Cópia idêntica: nenhum import precisou mudar, porque o "sharp"
+resolve em scripts/node_modules e o color-math.mjs fica na mesma pasta.
+
+Quem usa: scripts/qa_slides.mjs (cobertura da cor "background" de cada png/slide-NN.png do miolo,
+checagem fundo_liso) e o parseHex do color-math.mjs (contraste do zine).
+Dependência: sharp 0.33.5 (scripts/package.json). Para atualizar, copie de novo os dois scripts e
+troque o commit acima.

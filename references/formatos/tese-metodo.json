@@ -1,0 +1,123 @@
+{
+  "precedencia": "The limits in dom-digital.json (words per slide type, slide range per format, QA thresholds) win over any number in this file. This file defines the format's structure, slide roles and design rules.",
+  "meta": {
+    "name": "Thesis or method",
+    "description": "Argues for an idea against the common belief and delivers the method: uppercase condensed headlines, x / v and arrow lists, screenshots that prove, and a progress bar. The thesis sentence is written out on one slide. Closes with the takeaway for the reader and the CTA.",
+    "version": "carousel-format/2",
+    "base_canvas": "1080x1350 px (4:5)"
+  },
+  "formato_roteiro": "tese",
+  "estrutura": {
+    "quando_usar": "An argument backed by data ('what this means'): the common belief versus what the facts show (myth versus reality), a mechanism, a method. The thesis is the conclusion the checked facts support, stated in a neutral tone, not an opinion. Example: a thesis post such as 'the end of prompt engineering?', with or without the user's own proof.",
+    "slides": { "min": 8, "max": 10, "tipico": 10 },
+    "sequencia": [
+      { "pos": 1, "arquetipo": "capa_manchete", "tipo_roteiro": "capa", "fundo": "photo with ink gradient", "papel": "A strong statement as the cover title, with no subtitle." },
+      { "pos": 2, "arquetipo": "crenca", "tipo_roteiro": "tese", "fundo": "tinta", "papel": "The common belief in quotation marks + why it is wrong + proof (product screen, chart, screenshot of the post; the user's own proof only if the user supplies it)." },
+      { "pos": 3, "arquetipo": "definicao", "tipo_roteiro": "tese", "fundo": "papel", "papel": "What it is not (x) and what it is (v), with proof, in a neutral voice." },
+      { "pos": 4, "arquetipo": "mecanismo", "tipo_roteiro": "tese", "fundo": "tinta", "papel": "How it works, as an arrow list + proof." },
+      { "pos": 5, "arquetipo": "porque_funciona", "tipo_roteiro": "tese", "fundo": "papel", "papel": "The triggers, with v, and the sentence the reader thinks, in quotation marks." },
+      { "pos": 6, "arquetipo": "inimigo", "tipo_roteiro": "tese", "fundo": "tinta", "papel": "What most people get wrong + a counter-example." },
+      { "pos": 7, "arquetipo": "metodo", "tipo_roteiro": "tese", "fundo": "respiro", "papel": "The turning point: the method as a list and, preferably, the thesis sentence as the headline (the one breathing slide)." },
+      { "pos": 8, "arquetipo": "funil", "tipo_roteiro": "tese", "fundo": "papel", "papel": "What the method causes in the reader, with v. Optional: drop it when the carousel would pass 10 slides." },
+      { "pos": 9, "arquetipo": "aplicacao", "tipo_roteiro": "aplicacao", "fundo": "tinta", "papel": "Required, right before the CTA: the takeaway for the reader, with the action in the opening." },
+      { "pos": 10, "arquetipo": "cta", "tipo_roteiro": "cta", "fundo": "papel", "papel": "'Comment WORD' for a tool, or a share CTA for news. Never a sale." }
+    ],
+    "arquetipos": {
+      "capa_manchete": {
+        "zonas_px": {
+          "foto": "bleeds on all 4 sides, ink gradient on the lower half",
+          "titulo": "Anton uppercase, left-aligned, in the lower part of the slide, over the gradient",
+          "pe": "@handle at the foot of the cover, next to the brand symbol",
+          "progresso": "progress bar n/N at the bottom"
+        },
+        "texto": "Within the cover word limit of dom-digital.json."
+      },
+      "padrao_miolo": {
+        "zonas_px": {
+          "manchete": "top of the slide, 2 to 4 lines of Anton uppercase, no highlight",
+          "corpo_ou_lista": "right below, 32 px; lists use x (is not) and v (is) drawn as a lime highlighter stroke by the generator, or an arrow for mechanism or steps",
+          "prova": "the lower half of the slide, full content width, 6 px corners",
+          "progresso": "progress bar n/N at the bottom"
+        },
+        "texto": "A 5 to 12 word headline + a body or list; one ==highlight== of 8 to 15 words in the body, on the sentence the proof supports."
+      },
+      "aplicacao": {
+        "zonas_px": { "abertura": "top of the slide, with the action inside the highlight", "corpo": "right below", "imagem": "the lower half of the slide" },
+        "texto": "The takeaway for the reader, starting with the audience and ending with an action."
+      }
+    },
+    "densidade": {
+      "palavras_miolo_por_slide": [60, 90],
+      "nota": "Guidance ranges. The word limits per slide type in dom-digital.json win."
+    },
+    "ritmo": {
+      "regra": "One breathing slide (sage), on the method or the turning point; the rest alternates paper and ink. Lime only if the script asks for it.",
+      "fundos_slide_2_em_diante": ["tinta", "papel", "tinta", "papel", "tinta", "respiro", "papel", "tinta", "papel"]
+    },
+    "hierarquia": {
+      "niveis": [
+        "1. Headline in Anton uppercase, no highlight",
+        "2. Body or list (32 px), with one highlighted passage",
+        "3. Proof (screenshots, screens, charts) as an image",
+        "4. Credit, source and progress (22 px, the minimum size)"
+      ]
+    },
+    "elementos_fixos": [
+      "Progress bar n/N on every slide",
+      "@handle only on the cover, at its foot, next to the brand symbol",
+      "Credit on every third-party image and 'Source:' on every metric, in the slide footer at 22 px",
+      "No header from slide 2 on: no avatar, name, @ or series label"
+    ]
+  },
+  "regras": {
+    "voz": "One voice rule, the same as the Voice section of copy.md: neutral and clear, someone who explains; no opinion sentences, and judgment comes from the facts or from who said it, named. First person only on the slide with the user's own proof (propria: true), which the skill never asks for.",
+    "provas": "Order and limits from SKILL.md step 5: product screen in use or photo of the protagonist, then a chart, then a screenshot of the post, and last a capture of a paragraph; at most 2 text proofs, never on consecutive slides; never the same proof on two slides.",
+    "tese_explicita": "The thesis sentence is written out on one slide (preferably the headline of the turning-point slide, the breathing slide): the conclusion the carousel's facts support, or a hypothesis marked as a hypothesis. Never 'I think' or 'we bet'. Without this sentence, the rubric scores tese_explicita 3 (revisao.md).",
+    "prova_propria": "The skill never asks for or requires it. If the user supplies their own proof (screenshot, capture, recording), it goes in with propria: true, and only on that slide is first person allowed. Without it, the thesis keeps a neutral tone with factual proofs (screen, chart, screenshot of the post) and the format does not change.",
+    "principios": [
+      "The common belief in quotation marks on slide 2, knocked down with proof",
+      "A list with x (is not) and v (is) to define the topic, and arrows for mechanism or steps",
+      "Progress bar n/N on every slide",
+      "Headline in uppercase condensed type, with no highlight"
+    ],
+    "limites": [
+      "Lists: up to 5 items of up to 15 words each",
+      "CTA: comment CTA for a tool or share CTA for news, never a sales CTA",
+      "With the required aplicacao slide and the 10-slide ceiling, one tese slide in the middle drops out"
+    ]
+  },
+  "marca": {
+    "fundo_escuro": "tinta #30332c",
+    "fundo_claro": "papel #f8f9f0",
+    "fundo_de_respiro": "sage #b0cc87 with ink text, one per carousel, on the turning-point slide; lime #b4ff42 only if the script asks for it",
+    "destaque": "one ==highlight== per slide, 8 to 15 words, in the body, on the sentence the proof supports; the headline has no highlight",
+    "manchete": "Anton uppercase (manchete field of the tese type), no highlight",
+    "marcadores": "x, v and arrow drawn by the generator, never glyphs (Archivo has no ✓ or ✕); a lime highlighter stroke tells 'is' and 'is not' apart, with no little squares; lists of up to 5 items of up to 15 words",
+    "painel_de_prova": "the proof uses the whole content width, with 6 px corners, no white panel with a shadow",
+    "titulo_capa": "Anton, uppercase, left-aligned, over the photo with an ink gradient",
+    "selo_handle": "@handle only on the cover, at its foot, next to the brand symbol",
+    "cabecalho": "none: no avatar, name, @ or series from slide 2 on; the n/N progress bar stays on every slide",
+    "fontes": "Anton uppercase for titles, Archivo for text (500 opening, 400 body)",
+    "tamanhos_e_margens": "the skill's system: references/design.md and assets/slide.css"
+  },
+  "nao_usar": [
+    "A header on the inside slides ('Powered by…', @handle, month and year)",
+    "A subtitle under the cover headline: the cover has only the title",
+    "A CTA with an offer or scarcity ('offer won't last'): neutral tone, no guru",
+    "The user's own proof as a rule every 2 to 3 slides: only when the user supplies it, and the thesis does not depend on it",
+    "First-person voice ('I'm talking about…', 'we split…'): the voice is neutral",
+    "A highlighted key word in the headline: the highlight goes in the body",
+    "An @handle pill above the cover title: the @ goes at the foot of the cover",
+    "✕/✓ markers in pastel squares: x and v are a highlighter stroke drawn by the generator",
+    "Self-reported social proof (follower counts, revenue, students) with a screenshot of the profile",
+    "Metrics without a source (for example 'stops the scroll in 1.1 seconds', 'a DM is worth 14x a like')"
+  ],
+  "verificacao": {
+    "nota": "Guidance targets for reviewing this format; the QA script checks dom-digital.json, not these.",
+    "palavras_miolo_min": 40,
+    "palavras_miolo_max": 90,
+    "slides_com_prova_min": 0.4,
+    "slides_laranja_ou_lime_max": 1,
+    "metricas_sem_fonte": 0
+  }
+}

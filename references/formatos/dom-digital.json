@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "nome": "Sistema editorial Dom Digital",
+    "versao": 1,
+    "criado_em": "2026-10-23",
+    "atualizado_em": "2026-10-27",
+    "decisoes": "Prova própria nunca é exigida: não há limite para ela aqui. Agência ou banco pago e Unsplash/Pexels viram erro no QA pelo scripts/agencias.mjs.",
+    "uso": "Fonte única dos limites que o scripts/qa_slides.mjs confere. tokens, tamanhos_px e margens_px são referência: a verdade é o brand.json e o assets/slide.css."
+  },
+  "tokens": {"tinta": "#30332c", "papel": "#f8f9f0", "sage": "#b0cc87", "oliva": "#5b664b", "lime": "#b4ff42"},
+  "tamanhos_px": {"capa": 104, "manchete": 88, "numero": 230, "subtitulo": 46, "abertura": 42, "corpo": 32, "credito": 22, "progresso": 22, "handle": 26},
+  "margens_px": {"lateral": 52, "topo": 64, "base": 72},
+  "verificacao": {
+    "max_slides": 10,
+    "capa": {"palavras_max": 12, "caracteres_max": 64, "destaque_palavras_max": 3},
+    "palavras_por_tipo": {
+      "fato": [50, 70],
+      "numero": [50, 70],
+      "tese": [50, 70],
+      "aplicacao": [50, 70],
+      "item": [35, 60],
+      "resumo": [15, 40]
+    },
+    "destaque_exigido": ["fato", "numero", "tese", "aplicacao", "item"],
+    "destaque_palavras": [8, 15],
+    "contagem_de_palavras": "Conta só o texto que o montar_slides.mjs desenha em cada tipo: capa = texto; fato e aplicacao = abertura + corpo; numero = subtitulo + corpo; tese = manchete + corpo + itens da lista; item = titulo + licao; resumo = titulo + nome e licao dos itens; cta = texto + apoio. Da prova, só os gráficos (e nunca na capa nem no cta): titulo; nas barras, o rotulo de cada item; no comparativo, titulo e texto de cada coluna; no funil, o texto de cada degrau. Texto de gráfico idêntico (sem caixa, acento e pontuação) ao de um gráfico de slide anterior não conta. Campo fora dessa lista (titulo num fato, abertura num numero, prova.texto, texto dos itens das barras) não aparece no slide e não conta. Tira == e **, separa por espaço e conta o token que tem pelo menos uma letra ou dígito. Fora: numero, valor, exibir, credito, fonte, selo. Na capa, os caracteres contam sem a marcação.",
+    "fundo_liso": "Cobertura da cor background (measure-colors.mjs) no png/slide-NN.png de cada slide do miolo; o limite é formatos.<formato>.verificacao.fundo_liso_max. Não mede o slide com prova gráfico (barras, funil, comparativo), com prova em contain (print, vídeo, imagem com ajuste contain) nem o resumo sem prova (só texto por desenho): a cor dessas provas se funde com a do fundo (página clara sobre o papel, coluna só com borda) e a medida daria fundo liso onde há prova. Esses slides saem em medidas.fundo_liso_isentos do qa.json; o tamanho da prova deles fica com o aviso de altura do render.mjs. Resumo com prova é medido.",
+    "resolucao_px": {"capa_min": 1080, "capa_ideal": 2160, "prova_imagem_largura_min": 976, "prova_caixa_px": [976, 834], "prova_ampliacao_max": 1.2},
+    "resolucao": "Capa sangrada: min(largura, altura × 0,8) ≥ capa_min. Prova imagem, prova vídeo (medida no quadro do pôster, tirado com o ffmpeg no poster_em, com o tamanho do vídeo), cada papel da colagem e capa do zine (imagem colada): a largura útil do arquivo tem de cobrir a largura com que a imagem aparece, lida no png/medidas.json do render; sem ele, prova_imagem_largura_min (a colagem fica sem medida). Em cover, largura útil = min(largura, altura × largura da caixa ÷ altura da caixa), porque a caixa corta a imagem; sem medidas.json, a caixa é prova_caixa_px. Fora da capa sangrada, ampliação até prova_ampliacao_max passa: o aviso sai só quando a largura útil × prova_ampliacao_max fica abaixo da largura com que a imagem aparece. No zine o papel colado gira ±2,5° e a caixa medida é desgirada antes da conta (o vídeo não gira).",
+    "prova_letra": {
+      "descricao": "Letra dentro da prova, com o png/medidas.json do render. Print de tweet (print_tweet.mjs, embed de print_embed_px com o post a print_texto_px): no slide o post fica com print_texto_px × largura ÷ print_embed_px; print_pequeno abaixo de print_largura_min_px (post menor que o corpo de 32 px) e hierarquia_prova quando o post chega a hierarquia_max da abertura (abertura_px). Imagem, print, vídeo e cada papel da colagem pelo OCR (tesseract, quando há): altura mediana, em px da tela de 1080, das palavras lidas com confiança ≥ ocr_conf_min no recorte da prova do png; no vídeo, em 3 quadros do trecho (início, meio e fim), cada um recortado na caixa da prova como o slide mostra e na escala do png, e vale o de letra maior; prova_ilegivel abaixo de ocr_piso_px (o rodapé de 22 px mede isso), hierarquia_prova (imagem, vídeo e papel da colagem; o print vai pela conta) a partir de hierarquia_max × ocr_abertura_px (a abertura de 42 px mede isso). Com menos de ocr_palavras_min palavras (foto sem texto) não mede. Calibrado em 26/out/2026 nos 5 carrosséis de teste.",
+      "print_embed_px": 400,
+      "print_texto_px": 20,
+      "print_largura_min_px": 640,
+      "abertura_px": 42,
+      "hierarquia_max": 0.9,
+      "ocr_conf_min": 60,
+      "ocr_palavras_min": 8,
+      "ocr_piso_px": 17,
+      "ocr_abertura_px": 30.5
+    },
+    "prova_texto": {
+      "descricao": "Prova de texto (print de tweet, imagem com .json de captura do capturar_pagina.mjs ou prova com \"de_texto\": true), régua do celular de 390 (× 0,361) para todos os formatos. Com slides.N.texto no png/medidas.json (o render.mjs faz a conta pelo .json: letra_px = letra_pagina_px × largura exibida ÷ largura_css, palavras, idioma, cortada): prova_texto_letra erro abaixo de letra_erro_px e aviso abaixo de letra_min_px; prova_texto_palavras aviso acima de palavras_aviso e erro acima de palavras_erro; prova_idioma (aviso) com o idioma detectado da prova (pt ou en) diferente do idioma do carrossel (brand.json idioma) e mais de idioma_palavras_max palavras; prova_cortada (erro) com cortada true; hierarquia_prova a partir de prova_letra.hierarquia_max × abertura_px. Sem a conta (captura antiga ou \"de_texto\" sem .json de captura): o tesseract, quando há, com os pisos na escala do OCR (ocr ≈ 0,675 × px + 2,15, calibração de 26/out: ocr_letra_erro = 26 px, ocr_letra_min = 30 px) e as palavras lidas com confiança ≥ ocr_conf_palavras; sem tesseract, aviso qa_pulado. Números de 27/out/2026: as provas chamadas de ilegíveis nas 25 versões mediam 17 a 28 px na tela de 1080 ou tinham mais de 90 palavras; as legíveis, 29 a 37,5 px e até 50 palavras.",
+      "letra_min_px": 30,
+      "letra_erro_px": 26,
+      "palavras_aviso": 40,
+      "palavras_erro": 80,
+      "idioma_palavras_max": 25,
+      "ocr_letra_min": 22.4,
+      "ocr_letra_erro": 19.7,
+      "ocr_conf_palavras": 30
+    },
+    "prova_repetida": {
+      "descricao": "A mesma imagem em dois slides (capa, provas imagem e print, vídeo pelo quadro do pôster e cada papel da colagem): o mesmo arquivo, ou miniaturas de miniatura_px × miniatura_px em cinza (imagem lida inteira antes de reduzir, achatada no branco) a uma distância de até distancia_max, com distância = 1 − correlação entre as miniaturas (área lisa não pesa). Calibrado em 26/out/2026 com 91 imagens dos testes (quadros de vídeo, capturas de página, fotos e prints): as 546 cópias em 1920, 1280 e 976 px (PNG e JPEG 80) ficaram em até 0,0106; os 4.072 pares de imagens diferentes, em 0,028 ou mais (o mais perto é a mesma página com outros cartões animados). O mesmo quadro tirado de outra fonte (o vídeo do X e o do YouTube) costuma cair abaixo do limite; outra foto da mesma cena, não.",
+      "miniatura_px": 64,
+      "distancia_max": 0.02
+    },
+    "prova_altura_por_tipo": {"fato": [0.55, 0.62], "aplicacao": [0.55, 0.62], "numero": [0.45, 0.55], "tese": [0.45, 0.55]},
+    "contraste_zine_min": 4.5,
+    "prefixos": {
+      "credito": ["Foto:", "Imagem:", "Print:", "Vídeo:", "Arte:", "Photo:", "Image:", "Screenshot:", "Video:", "Art:"],
+      "fonte": ["Fonte:", "Source:"]
+    }
+  },
+  "formatos": {
+    "noticia": {"dna": "noticia-explicada.json", "slides": [8, 10], "verificacao": {"prova_min": 0.7, "respiro": 1, "fundo_liso_max": 0.8, "provas_texto_max": 2}},
+    "dossie":  {"dna": "dossie-dado.json",       "slides": [8, 10], "verificacao": {"prova_min": 0.7, "respiro": 1, "fundo_liso_max": 0.8, "provas_texto_max": 2}},
+    "tese":    {"dna": "tese-metodo.json",        "slides": [8, 10], "verificacao": {"prova_min": 0.4, "respiro": 1, "fundo_liso_max": 0.85, "provas_texto_max": 2}},
+    "lista":   {"dna": "lista-curada.json",       "slides": [6, 9],  "verificacao": {"prova_min": 0.7, "respiro": 1, "fundo_liso_max": 0.8}},
+    "zine":    {"dna": "zine-tematico.json",      "slides": [8, 10], "verificacao": {"prova_min": 0.7, "respiro": 0, "fundo_liso_max": 0.8}}
+  }
+}

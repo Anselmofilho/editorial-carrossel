@@ -1,0 +1,39 @@
+{
+  "nome": "Anselmo Filho",
+  "handle": "anselmofilho.domdg",
+  "verificado": false,
+  "avatar": "avatar.jpg",
+  "tema": "dark",
+  "destaque": "#b4ff42",
+  "cores": {
+    "fundo": "#30332c",
+    "texto": "#f8f9f0",
+    "apagado": "#b0cc87",
+    "linha": "#5b664b",
+    "destaque": "#b4ff42",
+    "sobre_destaque": "#30332c",
+    "tinta": "#30332c",
+    "papel": "#f8f9f0",
+    "sage": "#b0cc87",
+    "oliva": "#5b664b",
+    "lime": "#b4ff42",
+    "respiro": "#b0cc87"
+  },
+  "fontes_editorial": {
+    "titulo": {
+      "familia": "Anton",
+      "arquivo": "anton.ttf",
+      "caixa_alta": true
+    },
+    "corpo": {
+      "familia": "Archivo",
+      "arquivo": "archivo.woff2",
+      "pesos": "100 900"
+    }
+  },
+  "destaque_estilo": "marca-texto",
+  "simbolo": "symbol.svg",
+  "marca": "Dom Digital",
+  "nicho": "IA e tecnologia",
+  "idioma": "pt-BR"
+}

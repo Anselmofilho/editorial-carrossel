@@ -1,0 +1,6 @@
+interface:
+  display_name: "Editorial Carousel"
+  short_description: "Turn a news link or text into a fact-checked editorial Instagram carousel"
+  default_prompt: "Turn this news link into an editorial carousel: <url>"
+policy:
+  allow_implicit_invocation: true

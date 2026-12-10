@@ -1,0 +1,129 @@
+{
+  "precedencia": "The limits in dom-digital.json (words per slide type, slide range per format, QA thresholds) win over any number in this file. This file defines the format's structure, slide roles and design rules.",
+  "meta": {
+    "name": "Data dossier",
+    "description": "The story of a person, company or trend told through milestones: each slide opens with a huge number or a date, explains what happened and shows the image that proves it. It closes with the takeaway for the reader and the CTA.",
+    "version": "carousel-format/2",
+    "base_canvas": "1080x1350 px (4:5)"
+  },
+  "formato_roteiro": "dossie",
+  "estrutura": {
+    "quando_usar": "A report, study or story with several numbers (growth, ranking, investment, dates). Example: a post describing a funnel from 6 billion down to 5 thousand fits here whole, one step per slide, each with what that group lives through (an example, a quote, a case, a photo), never the same number in a bigger size.",
+    "slides": { "min": 8, "max": 10, "tipico": 10 },
+    "sequencia": [
+      { "pos": 1, "arquetipo": "capa_foto", "tipo_roteiro": "capa", "fundo": "photo with ink gradient", "papel": "A question ('Why did X and Y choose Z…?') or the anchor figure, with the protagonist in a photo." },
+      { "pos": 2, "arquetipo": "marco_numero", "tipo_roteiro": "numero", "fundo": "papel", "papel": "The second cover: the number that introduces the story." },
+      { "pos": 3, "arquetipo": "marco_numero", "tipo_roteiro": "numero", "fundo": "tinta", "papel": "Change in numbers ('8th → 1st in the world')." },
+      { "pos": 4, "arquetipo": "marco_data", "tipo_roteiro": "fato", "fundo": "papel", "papel": "A date + what happened, with the date opening the sentence ('In July 2024, …')." },
+      { "pos": 5, "arquetipo": "marco_data", "tipo_roteiro": "fato", "fundo": "tinta", "papel": "The second milestone / second fact." },
+      { "pos": 6, "arquetipo": "marco_numero", "tipo_roteiro": "numero", "fundo": "respiro", "papel": "A physical number for the investment or result (the one breathing slide)." },
+      { "pos": 7, "arquetipo": "marco_data", "tipo_roteiro": "fato", "fundo": "papel", "papel": "A hypothesis, stated as a hypothesis ('The hypothesis is…')." },
+      { "pos": 8, "arquetipo": "marco_data", "tipo_roteiro": "fato", "fundo": "tinta", "papel": "The limit of the conclusion ('There is no data on…'), with a proof such as a profile screenshot." },
+      { "pos": 9, "arquetipo": "aplicacao", "tipo_roteiro": "aplicacao", "fundo": "tinta", "papel": "Required, right before the CTA: the takeaway for the reader, with the action in the opening." },
+      { "pos": 10, "arquetipo": "cta", "tipo_roteiro": "cta", "fundo": "papel", "papel": "Share CTA for news, or 'Comment WORD' for a tool. Never a product offer." }
+    ],
+    "arquetipos": {
+      "capa_foto": {
+        "zonas_px": {
+          "foto": "bleeds on all 4 sides, ink gradient on the lower half",
+          "titulo": "Anton uppercase, left-aligned, in the lower part of the slide, over the gradient",
+          "pe": "@handle at the foot of the cover, next to the brand symbol"
+        },
+        "texto": "Within the cover word limit of dom-digital.json; a question with two subjects must be cut to fit."
+      },
+      "marco_numero": {
+        "zonas_px": {
+          "numero": "top of the slide, Anton at the size set in slide.css",
+          "subtitulo": "right below, 1 line, Archivo 500",
+          "corpo": "a few lines, 32 px, with one highlighted passage",
+          "imagem": "the lower part of the slide, the proof of the milestone, with credit in the footer"
+        },
+        "texto": "Number + a 6 to 10 word subtitle + a body that says what the number means."
+      },
+      "marco_data": {
+        "zonas_px": {
+          "abertura": "top of the slide, 2 to 3 lines, starting with the date",
+          "corpo": "2 to 3 lines, 32 px; a quote goes here, in quotation marks, with who said it",
+          "imagem": "the lower part of the slide, with credit in the footer"
+        },
+        "texto": "An opening of 8 to 14 words that starts with the date + a body of 25 to 40 words."
+      },
+      "aplicacao": {
+        "zonas_px": { "abertura": "top of the slide, with the action inside the highlight", "corpo": "right below", "imagem": "the lower half of the slide" },
+        "texto": "The takeaway for the reader, starting with the audience and ending with an action."
+      }
+    },
+    "densidade": {
+      "palavras_miolo_por_slide": [50, 75],
+      "nota": "Guidance ranges. The word limits per slide type in dom-digital.json win."
+    },
+    "ritmo": {
+      "regra": "Paper and ink alternate; each saturated background marks a number and appears once: the one breathing slide (sage) of the carousel. Lime only if the script asks for it, and then it takes the place of the breathing slide.",
+      "fundos_slide_2_em_diante": ["papel", "tinta", "papel", "tinta", "respiro", "papel", "tinta", "tinta", "papel"]
+    },
+    "hierarquia": {
+      "niveis": [
+        "1. Number (Anton, the largest element of the slide) or the date opening the sentence",
+        "2. Subtitle or opening (42 px)",
+        "3. Body (32 px) with one highlighted passage",
+        "4. Credit and source (22 px, the minimum size)"
+      ]
+    },
+    "elementos_fixos": [
+      "Progress bar n/N on every slide",
+      "@handle only on the cover, at its foot, next to the brand symbol",
+      "Photo credit and 'Source:' with outlet and date in the footer of every slide with a figure, at 22 px",
+      "No header from slide 2 on: no avatar, name, @ or series label"
+    ]
+  },
+  "regras": {
+    "voz": "One voice rule, the same as the Voice section of copy.md: neutral and clear, someone who explains; no opinion sentences, and judgment comes from the facts or from who said it, named. First person only on the slide with the user's own proof (propria: true), which the skill never asks for.",
+    "provas": "Order and limits from SKILL.md step 5: product screen in use or photo of the protagonist, then a chart, then a screenshot of the post, and last a capture of a paragraph; at most 2 text proofs, never on consecutive slides; never the same proof on two slides.",
+    "miolo_sem_repeticao": [
+      "If slide 2 shows the whole chart (the funnel end to end), each following milestone brings what the chart does not have (an example, a quote, a case, a photo), never the same value in a bigger size nor the same chart in percentages",
+      "One step per slide, each with what that group lives through",
+      "In the middle, at most 2 proofs of the same kind (two funnels, two bar charts) and at least one photo or capture",
+      "numero and fato alternate: never 3 numero slides in a row"
+    ],
+    "principios": [
+      "A giant number as the first thing on the slide (type numero: numero + subtitulo + corpo + prova)",
+      "One milestone per slide, in time order; a milestone with a number becomes numero, a milestone with a date becomes fato with the date in the opening",
+      "Separate fact from hypothesis in plain words ('the hypothesis is…', 'there is no data on…')",
+      "'Source:' with outlet and date at the foot of every slide with a figure",
+      "The takeaway for the reader on the second-to-last slide, which is the aplicacao slide"
+    ],
+    "limites": [
+      "Density: the per-type word ranges in dom-digital.json apply",
+      "The v2 script has no quote field: a quote goes in the body, in quotation marks, with who said it",
+      "Press photos (for example sports photos): allowed with the photographer's or the outlet's credit; never from an agency or paid stock bank (Getty, Reuters, AP, AFP and similar)"
+    ]
+  },
+  "marca": {
+    "fundo_escuro": "tinta #30332c",
+    "fundo_claro": "papel #f8f9f0",
+    "fundo_de_respiro": "sage #b0cc87 with ink text, one per carousel; lime #b4ff42 only if the script asks for it",
+    "destaque": "lime highlighter with ink text on paper and ink; ink band with paper text on the breathing slide and on lime; lime text, no band, on the cover",
+    "numero": "Anton at the size set in slide.css, with the subtitle in Archivo 500",
+    "data_do_marco": "the date opens the sentence ('In July 2024, …') instead of a label above the title",
+    "titulo_capa": "Anton, uppercase, left-aligned, over the photo with an ink gradient",
+    "selo_handle": "@handle only on the cover, at its foot, next to the brand symbol",
+    "cabecalho": "none: no avatar, name, @ or series from slide 2 on; the n/N progress bar stays on every slide",
+    "fontes": "Anton uppercase for titles, Archivo for text (500 opening, 400 body)",
+    "tamanhos_e_margens": "the skill's system: references/design.md and assets/slide.css"
+  },
+  "nao_usar": [
+    "Series name and episode number",
+    "A date label (or any label) above the title: the date goes in the opening",
+    "A header on the inside slides",
+    "A product CTA with an offer",
+    "A long cover in mixed-case sans: the cover is Anton uppercase, within the word limit of dom-digital.json"
+  ],
+  "verificacao": {
+    "nota": "Guidance targets for reviewing this format; the QA script checks dom-digital.json, not these.",
+    "palavras_miolo_min": 40,
+    "palavras_miolo_max": 80,
+    "slides_com_numero_ou_data_min": 0.6,
+    "fundos_saturados_max": 2,
+    "creditos_em_fotos_de_terceiros": "all"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "precedencia": "Limits in dom-digital.json (words per slide type, slide range, QA thresholds) win over any number here. This file defines the format's structure, slide roles and design rules.",
+  "meta": {
+    "name": "Themed zine",
+    "description": "The story of a company, product or person told as a collage zine: a single background in colors chosen for the story, pasted photos (slightly rotated, one round when the story asks for it), small stars, one milestone per slide in time order, quotes with their source and a highlight, a lessons slide and a slide that brings the story to the reader's own work.",
+    "version": "carousel-format/2",
+    "base_canvas": "1080x1350 px (4:5)"
+  },
+  "formato_roteiro": "zine",
+  "estrutura": {
+    "quando_usar": "A big story with a character, a place and a timeline (founding, turning point, launch, record), with photos to paste on almost every slide. It costs more than the other formats: it needs colors and elements chosen for each story. Use it now and then, for a story that deserves it, not as the default. E.g. the trajectory of a lab, of a product or of whoever created a tool.",
+    "slides": { "min": 8, "max": 10, "tipico": 10 },
+    "sequencia": [
+      { "pos": 1, "arquetipo": "capa_zine", "tipo_roteiro": "capa", "fundo": "zine.fundo", "papel": "A question in uppercase ('How X and Y did Z instead of W'), with a pasted image of the protagonist (round when it is a photo and elementos has circulo)." },
+      { "pos": 2, "arquetipo": "marco_numero", "tipo_roteiro": "numero", "fundo": "zine.fundo", "papel": "The founding year (or the key number) as the big number, the fact (who, when, why) and a quote with who said it and where. Second cover." },
+      { "pos": 3, "arquetipo": "marco_data", "tipo_roteiro": "fato", "fundo": "zine.fundo", "papel": "The origin: the earlier fact that explains the story, with a pasted photo and a quote from the protagonist." },
+      { "pos": 4, "arquetipo": "fato_prova", "tipo_roteiro": "fato", "fundo": "zine.fundo", "papel": "One episode told with a number (time, views, users, with exact date), with its proof." },
+      { "pos": 5, "arquetipo": "marco_data", "tipo_roteiro": "fato", "fundo": "zine.fundo", "papel": "A launch with an exact date and its measurable result." },
+      { "pos": 6, "arquetipo": "fato_prova", "tipo_roteiro": "fato", "fundo": "zine.fundo", "papel": "A collective result with a number, and an earlier quote that explains the strategy." },
+      { "pos": 7, "arquetipo": "marco_numero", "tipo_roteiro": "numero", "fundo": "zine.fundo", "papel": "A ranking position or record as the big number, with date, and a collage of 2 photos." },
+      { "pos": 8, "arquetipo": "licoes", "tipo_roteiro": "tese", "fundo": "zine.fundo", "papel": "'What we can learn from X': the lessons as a list, each with the fact that proves it." },
+      { "pos": 9, "arquetipo": "aplicacao", "tipo_roteiro": "aplicacao", "fundo": "zine.fundo", "papel": "The bridge to the reader: starts from the reader and ends in an action. Required, right before the CTA." },
+      { "pos": 10, "arquetipo": "cta", "tipo_roteiro": "cta", "fundo": "zine.fundo", "papel": "Share CTA (news) or 'Comment WORD' (tool)." }
+    ],
+    "arquetipos": {
+      "capa_zine": {
+        "zonas": {
+          "imagem": "pasted image, centered (round like a vinyl record when it is a photo and elementos has circulo; a screenshot with \"ajuste\": \"contain\" stays whole)",
+          "titulo": "title font in uppercase, in zine.tinta",
+          "pe": "the signature (brand symbol in the theme's ink + @handle) and the credit"
+        },
+        "texto": "title only, no support line"
+      },
+      "marco_numero": {
+        "zonas": {
+          "numero": "top left, very large, in the title font",
+          "imagem": "beside the number: a round photo or a collage of 2 rotated photos",
+          "abertura": "below, with the opening size",
+          "corpo": "body size, in zine.tinta, with 1 highlighted passage"
+        }
+      },
+      "marco_data": {
+        "zonas": {
+          "imagem": "top half: a pasted photo, rotated a little",
+          "abertura": "below the image",
+          "corpo": "a quote with its source and 1 highlighted passage"
+        }
+      },
+      "fato_prova": {
+        "zonas": {
+          "imagem": "top half or one full side",
+          "abertura": "narrow when it shares the width with the image",
+          "corpo": "exact numbers and dates, 1 highlighted passage"
+        }
+      },
+      "licoes": {
+        "zonas": {
+          "titulo": "top: 'What we can learn from X'",
+          "lista": "the lessons, each with the fact that proves it"
+        },
+        "texto": "within the word range of the tese type in dom-digital.json: cut until it fits"
+      },
+      "aplicacao": {
+        "texto": "the last fact and the bridge to the reader's work; starts from the reader, ends in an action"
+      }
+    },
+    "densidade": {
+      "nota": "Words per slide type come from dom-digital.json. Lesson and application slides tend to run long in this format: cut until they fit."
+    },
+    "ritmo": {
+      "fundos": ["zine.fundo", "zine.fundo", "zine.fundo", "zine.fundo", "zine.fundo", "zine.fundo", "zine.fundo", "zine.fundo", "zine.fundo", "zine.fundo"],
+      "regra": "A single background on every slide, cover included. Rhythm comes from where the image sits (top, side, round, collage) and from the lessons slide near the end. No breathing slide (expected respiro = 0)."
+    },
+    "hierarquia": {
+      "niveis": [
+        "1. Number or title in the title font",
+        "2. Opening (42 px)",
+        "3. Pasted image (about half the slide)",
+        "4. Body (32 px, zine.tinta) with 1 passage in highlighter",
+        "5. Stars, stickers, progress bar and credit (nothing below 22 px)"
+      ],
+      "tamanhos": "Opening 42 px, body 32 px, nothing below 22 px."
+    },
+    "elementos_fixos": [
+      "Progress bar n/N on every slide, in zine.tinta",
+      "@handle only at the foot of the cover, next to the brand symbol",
+      "Credit and source in the slide footer, at 22 px, in zine.tinta",
+      "Small stars placed away from the text",
+      "A round photo frame (like a vinyl record) when the story asks for it"
+    ]
+  },
+  "regras": {
+    "voz": "One voice rule, the same as the 'Voice' section of copy.md: neutral and clear, someone explaining; no opinion sentences, judgment comes from the facts or from who said it, by name. First person only on a slide whose proof is the author's own (propria: true), which the skill never asks for.",
+    "roteiro_zine": {
+      "campo": "zine, at the top of roteiro.json",
+      "exemplo": {
+        "fundo": "#c8a8f1",
+        "tinta": "#131114",
+        "destaque": "#f9de4e",
+        "elementos": ["fita", "estrelas", "circulo"]
+      },
+      "regra": "Colors chosen for each story. Contrast of at least 4.5:1 between tinta and fundo (below that the QA raises an error, rule contraste_zine). The example colors suit, say, a music story; they are not a default."
+    },
+    "principios": [
+      "A single background on every slide, in the color chosen for the story",
+      "One milestone per slide, in time order, with an exact date or number",
+      "Quotes with their source ('X told outlet Y') and one highlighted passage per slide",
+      "Pasted photos, slightly rotated, with one round photo when the story asks for it",
+      "Small stars scattered away from the text",
+      "A lessons slide before the bridge to the reader"
+    ],
+    "densidade": "Words per slide type from dom-digital.json. Lessons and application slides tend to exceed the range: cut until they fit.",
+    "como_escolher_cores": "Measure the main photo with scripts/vendor/design-dna/measure-colors.mjs. Pick a light, saturated background that goes with it, a near-black ink and a light highlight. Check ink × background and ink × highlight contrast (both 4.5:1 or more) before building.",
+    "custo": "Needs its own colors for each story and a photo to paste on almost every slide. For day-to-day posts, use noticia or dossie."
+  },
+  "marca": {
+    "fundo": "zine.fundo on every slide, cover included (class fundo-zine); the cover has no bleeding photo and no gradient",
+    "texto": "zine.tinta; title and numbers in Anton, text in Archivo",
+    "destaque": "a zine.destaque band with zine.tinta text (highlighter)",
+    "foto_colada": "10 px white border, rotation alternating −2.5° and +2.5°, semi-transparent tape strips on the corners when elementos has fita",
+    "circulo": "only a photo (image with ajuste cover) comes out round, like a vinyl record: the imagem proof, the cover photo and the first item of the collage; a print or screenshot (ajuste contain) never",
+    "estrelas": "small SVG stars in fixed positions where there is never text: 3 in the top band or, when the proof is an image, print, video or collage, 2 at the top and 2 in the margins beside the proof",
+    "selo": "a slide's selo field becomes a rotated round sticker with the text",
+    "colagem": "colagem proof with 2 to 4 images, each with credito or propria: true; a screenshot with \"ajuste\": \"contain\" stays whole",
+    "video": "a video proof has no rotation and no circle",
+    "barra_e_credito": "n/N bar and credit in zine.tinta",
+    "capa": "a pasted image (vinyl if circulo and it is a photo; a screenshot with \"ajuste\": \"contain\" stays whole) and the title in Anton in zine.tinta; at the foot, the signature (symbol in the theme's ink + @) and the credit",
+    "tamanhos_e_margens": "those of the brand system (references/design.md and assets/slide.css)"
+  },
+  "nao_usar": [
+    "Place or date labels above the text",
+    "Name labels on top of a photo or above the opening",
+    "A support line under the cover title: the cover has only the title",
+    "Yellow text with a black outline: the highlight is a highlighter band",
+    "@handle on every slide: the @ appears only on the cover",
+    "A black frame around the slide or print grain (the generator doesn't draw them)",
+    "A breathing slide: the zine has a single background (expected respiro = 0)",
+    "A product CTA with an offer"
+  ],
+  "verificacao": {
+    "nota": "Guidance targets for reviewing this format; the QA script checks dom-digital.json, not these.",
+    "fundo_unico": true,
+    "contraste_tinta_fundo_min": 4.5,
+    "slides_com_imagem_min": 0.9,
+    "trechos_em_destaque_por_slide": [1, 1],
+    "estrelas_por_slide": [3, 5]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "nome": "Seu Nome",
+  "handle": "seuarroba",
+  "verificado": false,
+  "avatar": "avatar.jpg",
+  "tema": "dark",
+  "destaque": "#1D9BF0",
+  "cores": {
+    "fundo": "#000000",
+    "texto": "#E7E9EA",
+    "apagado": "#71767B",
+    "linha": "#2F3336",
+    "destaque": "#1D9BF0",
+    "sobre_destaque": "#FFFFFF",
+    "tinta": "#30332c",
+    "papel": "#f8f9f0",
+    "sage": "#b0cc87",
+    "oliva": "#5b664b",
+    "lime": "#b4ff42",
+    "respiro": "#b0cc87"
+  },
+  "fontes_editorial": {
+    "titulo": {
+      "familia": "Anton",
+      "arquivo": "anton.ttf",
+      "caixa_alta": true
+    },
+    "corpo": {
+      "familia": "Archivo",
+      "arquivo": "archivo.woff2",
+      "pesos": "100 900"
+    }
+  },
+  "simbolo": "symbol.svg",
+  "nicho": "IA e tecnologia",
+  "publico": "criadores e profissionais curiosos por IA, nível intermediário",
+  "idioma": "pt-BR"
+}
